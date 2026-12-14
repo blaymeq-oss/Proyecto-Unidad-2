@@ -115,3 +115,4 @@ int main() {
     delete[] inventario;
     return 0;
 }
+
