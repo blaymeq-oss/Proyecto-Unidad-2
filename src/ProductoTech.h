@@ -27,8 +27,22 @@ public:
     int getStock() const { return stock; }
     int getStockMinimo() const { return stockMinimo; }
 
-    void setPrecioBase(double nuevoPrecio) { precioBase = nuevoPrecio; }
-    void setStock(int nuevoStock) { stock = nuevoStock; }
+    void setNombre(const string& nuevoNombre) {
+        if (!nuevoNombre.empty()) nombre = nuevoNombre;
+    }
+    void setMarca(const string& nuevaMarca) {
+        if (!nuevaMarca.empty()) marca = nuevaMarca;
+    }
+    void setPrecioBase(double nuevoPrecio) {
+        if (nuevoPrecio >= 0) precioBase = nuevoPrecio;
+    }
+    void setStock(int nuevoStock) {
+        if (nuevoStock >= 0) stock = nuevoStock;
+    }
+    void setStockMinimo(int nuevoMinimo) {
+        if (nuevoMinimo >= 0) stockMinimo = nuevoMinimo;
+    }
+
     bool tieneStockCritico() const { return stock <= stockMinimo; }
 
     virtual double calcularPrecioFinal() const = 0;
